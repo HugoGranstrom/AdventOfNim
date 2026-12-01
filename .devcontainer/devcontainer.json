@@ -1,0 +1,18 @@
+{
+  "name": "Nim",
+  "image": "nim:2.4",
+  "remoteUser": "root",
+  "postCreateCommand": "nimble setup -y",
+  "mounts": [
+    "source=nimble-pkgs,target=/root/.nimble,type=volume"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": ["nimlang.nimlang"],
+      "settings": {
+        "nim.buildOnSave": false,
+        "nim.project": ["src/main.nim"]
+      }
+    }
+  }
+}
